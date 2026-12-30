@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Witness</title>
+<meta name="description" content="Question four AI suspects. One of them is lying to you.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%23ff2a1a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="intro-open">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .75 -.28" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="in" result="gg"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gg"/></feMerge>
+    </filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="skin" x1="0" x2="1"><stop offset="0" stop-color="#ff7a5c"/><stop offset=".42" stop-color="#a51d10"/><stop offset="1" stop-color="#2a0503"/></linearGradient>
+    <linearGradient id="cloth" x1="0" x2="1"><stop offset="0" stop-color="#8d180d"/><stop offset=".5" stop-color="#3b0704"/><stop offset="1" stop-color="#140201"/></linearGradient>
+    <linearGradient id="hair" x1="0" x2="1"><stop offset="0" stop-color="#5d0f08"/><stop offset=".5" stop-color="#1d0302"/><stop offset="1" stop-color="#0c0101"/></linearGradient>
+    <radialGradient id="wall" cx=".25" cy=".3" r=".95"><stop offset="0" stop-color="#d63a22"/><stop offset=".55" stop-color="#6d1209"/><stop offset="1" stop-color="#1b0302"/></radialGradient>
+  </defs>
+</svg>
+
+<section id="intro" aria-label="Introduction">
+  <div class="lamp" aria-hidden="true"></div>
+  <div id="lines" aria-live="polite"></div>
+  <button id="enter" type="button" hidden>Switch on the red light</button>
+  <button id="skip" type="button">Skip</button>
+</section>
+
+<header>
+  <h1>The Last Witness</h1>
+  <p id="left"></p>
+  <button id="accuse-open" type="button">Accuse</button>
+</header>
+
+<nav id="string" aria-label="Suspects"></nav>
+
+<main>
+  <section id="talk" aria-label="Interrogation">
+    <h2 id="who"></h2>
+    <div id="log" aria-live="polite"></div>
+    <form id="form">
+      <div id="table" hidden></div>
+      <label for="question" class="sr">Your question</label>
+      <input id="question" maxlength="300" autocomplete="off" placeholder="Ask a question">
+      <button type="submit">Ask</button>
+    </form>
+  </section>
+  <aside id="board" aria-label="Evidence">
+    <h2>Evidence <span id="count"></span></h2>
+    <p id="empty">Nothing yet. Good answers leave something behind.</p>
+    <div id="cards"></div>
+  </aside>
+</main>
+
+<dialog id="accuse">
+  <form method="dialog">
+    <h2>Who is lying to you?</h2>
+    <div id="pick-who" class="pick" role="radiogroup" aria-label="Suspect"></div>
+    <h3>What are they hiding?</h3>
+    <div id="pick-what" class="pick wide" role="radiogroup" aria-label="Accusation"></div>
+    <p id="accuse-note" role="status"></p>
+    <div class="row"><button value="cancel" class="quiet">Keep asking</button><button id="accuse-go" type="button">Make the accusation</button></div>
+  </form>
+</dialog>
+
+<section id="ending" hidden aria-label="Ending">
+  <div id="plate" aria-hidden="true"></div>
+  <p id="verdict"></p>
+  <div id="story"></div>
+  <p id="stats"></p>
+  <h2 id="replay-title">Every lie you were told</h2>
+  <ol id="replay"></ol>
+  <button id="again" type="button">Open a new case</button>
+</section>
+<script src="/static/app.js"></script>
+</body>
+</html>
