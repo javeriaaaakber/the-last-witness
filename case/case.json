@@ -1,0 +1,58 @@
+{
+  "title": "The Last Witness",
+  "place": "Lumen House",
+  "victim": "Idris Vane",
+  "intro": [
+    "Friday night. A photographer opens his last exhibition.",
+    "At 21:10 the lights go out.",
+    "Seven minutes later they come back, and he is dead in his own darkroom.",
+    "Four people were close enough. One of them is lying to you."
+  ],
+  "suspects": [
+    {"id": "mara", "name": "Mara Quill", "role": "Gallery owner", "voice": "Polished and quick. Protective of the gallery. Uses short, elegant sentences.", "greeting": "Ask what you need to ask. I have ninety frightened guests upstairs."},
+    {"id": "theo", "name": "Theo Lark", "role": "Darkroom assistant", "voice": "Quiet and polite. Careful with words. Answers a little too completely.", "greeting": "I still have his keys in my pocket. I don't know who to give them to."},
+    {"id": "selene", "name": "Selene Ash", "role": "Art critic", "voice": "Dry and exact. Enjoys details. A little cold, but honest.", "greeting": "I notice things for a living. Try me."},
+    {"id": "hana", "name": "Hana Reyes", "role": "Caretaker", "voice": "Plain and practical. Talks about the building as if it were alive.", "greeting": "This house makes noises. You learn which ones are wrong."}
+  ],
+  "evidence": [
+    {"id": "roof", "title": "The only key", "text": "The roof terrace was locked from 20:30. Mara had the only key.", "file": "mara/roof-terrace.md", "anchor": "only one key", "key": true},
+    {"id": "cuffs", "title": "Wet cuffs", "text": "At 21:20 Theo came up the back stairs with wet cuffs, smelling of fixer.", "file": "mara/statement.md", "anchor": "cuffs of his shirt", "key": true},
+    {"id": "town", "title": "The lit town", "text": "During the blackout every street in town had light. Only Lumen House was dark.", "file": "selene/statement.md", "anchor": "whole town was lit", "key": true},
+    {"id": "landing", "title": "An empty staircase", "text": "Selene stood on the main staircase for all seven minutes. Nobody passed her.", "file": "selene/statement.md", "anchor": "Nobody passed me", "key": true},
+    {"id": "breaker", "title": "Switched by hand", "text": "The main breaker did not trip. Somebody pushed it down on purpose.", "file": "hana/fuse-board.md", "anchor": "switched off by hand", "key": true},
+    {"id": "door", "title": "The grinding door", "text": "At 21:13 somebody went through the darkroom door in the dark.", "file": "hana/statement.md", "anchor": "darkroom door turning", "key": false},
+    {"id": "email", "title": "The noon email", "text": "Idris was going to say who really took The Drowned Bell, at half past nine.", "file": "selene/the-email.md", "anchor": "who really took", "key": false},
+    {"id": "quarrel", "title": "Thursday's quarrel", "text": "Theo to Idris: \"You know who was standing in that water.\"", "file": "mara/idris-and-theo.md", "anchor": "standing in that water", "key": false},
+    {"id": "insurance", "title": "The policy", "text": "If Idris dies, the gallery gets insurance money.", "file": "mara/money.md", "anchor": "insurance policy", "key": false},
+    {"id": "wages", "title": "Unpaid wages", "text": "Idris owed Hana three months of wages.", "file": "hana/wages.md", "anchor": "three months of wages", "key": false}
+  ],
+  "liar": {
+    "id": "theo",
+    "secret_file": "theo/secret.md",
+    "secret": "Theo was in the darkroom during the blackout.",
+    "lies": [
+      {"id": "L1", "claim": "I was on the roof terrace during the blackout.", "file": "mara/roof-terrace.md", "anchor": "only one key"},
+      {"id": "L2", "claim": "The whole town lost its power.", "file": "selene/statement.md", "anchor": "whole town was lit"},
+      {"id": "L3", "claim": "I had not seen Idris since 20:40.", "file": "theo/secret.md", "anchor": "Idris was there, and they fought"},
+      {"id": "L4", "claim": "I was standing on the main staircase in the dark.", "file": "selene/statement.md", "anchor": "Nobody passed me"},
+      {"id": "L5", "claim": "The quarrel on Thursday was only about work.", "file": "mara/idris-and-theo.md", "anchor": "standing in that water"},
+      {"id": "L6", "claim": "The blackout was an accident.", "file": "hana/fuse-board.md", "anchor": "switched off by hand"}
+    ]
+  },
+  "accusations": [
+    {"id": "darkroom", "text": "They were in the darkroom during the blackout"},
+    {"id": "insurance", "text": "They planned the death for the insurance money"},
+    {"id": "review", "text": "They followed Idris down after the argument at the entrance"},
+    {"id": "wages", "text": "They fought with Idris about unpaid wages"}
+  ],
+  "truth": {
+    "suspect": "theo",
+    "accusation": "darkroom",
+    "ending": [
+      "The last witness never spoke. It stood on a tripod in the corner with its shutter open.",
+      "On the plate: one red line, drawn by a headlamp, coming in through the door and stopping at the enlarger. And one hand, reaching for a strip of film.",
+      "Theo took The Drowned Bell. He went down in the dark to steal back his own photograph.",
+      "At half past nine, Idris was going to give it to him."
+    ]
+  }
+}
