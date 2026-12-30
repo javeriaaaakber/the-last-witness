@@ -16,8 +16,8 @@ GROQ_KEY = os.getenv("GROQ_API_KEY", "").strip()
 
 # Tried in order. Each model has its own free limit, so a busy one is replaced by the next.
 CHAT_MODELS = os.getenv("CHAT_MODELS", "gemini-3.5-flash-lite,gemini-3.1-flash-lite").split(",")
-# Only used by evals, to check the answers with a model that did not write them.
-REVIEW_MODELS = os.getenv("REVIEW_MODELS", "gemini-3-flash-preview,gemini-3.6-flash,gemma-4-31b-it").split(",")
+# Only used by evals, to review the saved answers. The first one never writes answers, so it is the fairest.
+REVIEW_MODELS = os.getenv("REVIEW_MODELS", "gemini-3-flash-preview,gemini-3.1-flash-lite").split(",")
 TIMEOUT = 20   # seconds for one call
 MAX_WAIT = 12  # seconds a player may wait when every model is busy
 GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
