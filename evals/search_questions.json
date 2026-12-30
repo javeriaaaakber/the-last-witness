@@ -1,0 +1,22 @@
+[
+  ["Could anyone get onto the roof that evening?", "mara/roof-terrace.md", "only one key"],
+  ["Who carried the terrace key?", "mara/roof-terrace.md", "only one key"],
+  ["Did you notice anything odd about a man's clothes?", "mara/statement.md", "cuffs of his shirt"],
+  ["Is the gallery short of cash?", "mara/money.md", "in debt"],
+  ["Who profits if the photographer dies?", "mara/money.md", "insurance policy"],
+  ["What were Idris and his helper fighting about before the opening?", "mara/idris-and-theo.md", "standing in that water"],
+  ["Was the power cut an accident?", "hana/fuse-board.md", "switched off by hand"],
+  ["When did you restore the electricity?", "hana/fuse-board.md", "switched it on again"],
+  ["What strange noise did you hear?", "hana/statement.md", "darkroom door turning"],
+  ["Who discovered the body?", "hana/statement.md", "He was on the floor"],
+  ["Did he pay you on time?", "hana/wages.md", "three months of wages"],
+  ["Why is that door so loud?", "hana/wages.md", "bearing was worn"],
+  ["Did anything in the darkroom record what happened?", "hana/the-camera.md", "always looking"],
+  ["Were the streets outside dark as well?", "selene/statement.md", "whole town was lit"],
+  ["Did somebody walk by you on the steps?", "selene/statement.md", "Nobody passed me"],
+  ["What message did he send you before the show?", "selene/the-email.md", "who really took"],
+  ["Why did you keep quiet about the message?", "selene/the-email.md", "wanted the story"],
+  ["Did you two get along?", "selene/the-review.md", "cruel review"],
+  ["What light do you use when you work?", "theo/work.md", "red headlamp"],
+  ["What did he call you in front of guests?", "theo/idris.md", "the hands"]
+]
