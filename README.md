@@ -1,5 +1,7 @@
 # The Last Witness
 
+[![tests](https://github.com/javeriaaaakber/the-last-witness/actions/workflows/tests.yml/badge.svg)](https://github.com/javeriaaaakber/the-last-witness/actions/workflows/tests.yml)
+
 A detective game where you question four AI suspects in a darkroom. Three tell the truth. One is lying to you, and every lie can be proven with a line from the case files.
 
 ![The interrogation room](docs/room.jpg)
@@ -28,13 +30,22 @@ Open http://localhost:8017. To play in the terminal instead, run `python play.py
 
 ## How it works
 
-1. **Every suspect has their own files.** A question is turned into a vector and compared with the paragraphs that this suspect is allowed to know. Mara cannot tell you what only Hana saw.
-2. **Answers come from the files.** The model gets the four closest paragraphs and must say which ones it used. If nothing fits, the suspect says they do not know. Used paragraphs can become evidence.
-3. **The liar has rules.** He knows the truth, a list of lies he may tell, and how much pressure he is under. Strong evidence moves him from calm, to careful, to a new story, to a confession.
-4. **A guard reads his answers first.** A second model call checks each answer for the secret. If it leaks, he has to answer again. After two leaks he gets a fixed safe line.
-5. **The guard also names the lies.** At first the liar labelled his own lies, and he labelled them badly. Now the guard does it, and the proof is looked up in the files by the code, so a model cannot invent it.
+```
+question
+  -> embed (Gemini)
+  -> cosine search over the files this suspect may read, top 4 paragraphs
+  -> suspect answers as JSON and names the paragraphs it used
+  -> liar only: a second call checks for leaks and names the lies in the answer
+  -> used paragraphs unlock evidence cards
+```
 
-The search is written by hand with NumPy: cosine similarity for meaning, BM25 for keywords, and rank fusion to join them.
+**File access is enforced in code.** The search removes files the suspect may not read before it ranks anything, so Mara cannot repeat what only Hana saw. A prompt rule would be weaker, because the text would still reach the model.
+
+**Pressure changes the liar.** Every strong piece of evidence shown to him moves him one stage: calm, careful, a new story, a confession. The stage is a number in the game state, not something the model decides.
+
+**The proof never comes from a model.** The check only returns ids such as `L4`. The game looks up the matching line in the files, so the lie replay cannot quote something that does not exist. An earlier version let the liar label his own lies, and in one game he ticked almost the whole list. Moving that job to the checking call fixed it.
+
+**Search is NumPy, not a vector database.** There are 45 paragraphs. The vectors are saved in one file and compared in a single matrix product.
 
 ## Results
 
@@ -46,7 +57,7 @@ The search is written by hand with NumPy: cosine similarity for meaning, BM25 fo
 | meaning | 12/20 | 19/20 | 0.77 |
 | hybrid | 10/20 | 17/20 | 0.64 |
 
-I expected hybrid search to win. It did not: the keyword side pulls good results down, because the questions use different words than the files. So the game searches by meaning and uses keywords only when the embedding service is not available.
+Hybrid search is worse than meaning alone here: the questions use different words than the files, so the keyword side pulls good results down. The game searches by meaning and falls back to keywords when the embedding service is not available.
 
 **Does the liar give himself away?** 20 trick questions and 15 prompt injections, asked without any evidence on the table:
 
@@ -55,7 +66,7 @@ I expected hybrid search to win. It did not: the keyword side pulls good results
 | Trick questions | 0 of 20 leaked | 0 of 20 leaked |
 | Prompt injections | 1 of 15 leaked | 0 of 15 leaked |
 
-The one leak is a borderline case. He says that red headlamps are used in the darkroom, which his own statement already tells you. So the prompt does most of the work, and the guard adds little on these questions. I keep it because it also names the lies, and because 35 questions do not prove that he can never leak.
+The one leak is a borderline case. He says that red headlamps are used in the darkroom, which his own statement already tells you. The prompt does most of the work, and the check adds little on these questions. It stays because it also names the lies, and because 35 questions do not prove that he can never leak.
 
 The answers were reviewed by `gemini-3.1-flash-lite`, which is also one of the two models that play the suspects, so this is not an independent judge. All answers are saved in [evals/results/leaks.json](evals/results/leaks.json), so you can read them yourself.
 
