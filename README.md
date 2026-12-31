@@ -2,11 +2,11 @@
 
 [![tests](https://github.com/javeriaaaakber/the-last-witness/actions/workflows/tests.yml/badge.svg)](https://github.com/javeriaaaakber/the-last-witness/actions/workflows/tests.yml)
 
-A detective game where you question four AI suspects in a darkroom. Three tell the truth. One is lying to you, and every lie can be proven with a line from the case files.
+A detective game where you question four AI suspects. Three tell the truth. One is lying to you, and every lie can be proven with a line from the case files.
 
-![The interrogation room](docs/room.jpg)
+![An open scrapbook with four painted suspects, a written interview and the clues found so far](docs/room.jpg)
 
-A photographer dies during a seven minute blackout, on the opening night of his last exhibition. You have 40 questions. Good answers leave evidence on your board. Put that evidence on the table and watch a story fall apart. When you accuse someone, the game replays every lie you were told, next to the line that proves it.
+A photographer dies during a seven minute blackout, on the opening night of his last exhibition. You have 40 questions. Good answers leave something to keep in your scrapbook. Put it on the table and watch a story fall apart. When you accuse someone, the game replays every lie you were told, next to the line that proves it.
 
 *The folder `case/files` contains the solution. Play first, read later.*
 
@@ -46,6 +46,8 @@ question
 **The proof never comes from a model.** The check only returns ids such as `L4`. The game looks up the matching line in the files, so the lie replay cannot quote something that does not exist. An earlier version let the liar label his own lies, and in one game he ticked almost the whole list. Moving that job to the checking call fixed it.
 
 **Search is NumPy, not a vector database.** There are 45 paragraphs. The vectors are saved in one file and compared in a single matrix product.
+
+**The page is a detective's scrapbook, not a chat window.** Each suspect has a different handwriting, so you always know whose words you are reading. Every portrait and clue is an SVG drawn in `web/art.js`, with a noise filter that makes the colour pool like watercolour. A button switches to plain letters for people who find handwriting hard to read.
 
 ## Results
 

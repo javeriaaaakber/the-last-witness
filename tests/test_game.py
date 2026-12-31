@@ -1,4 +1,6 @@
 """These tests never call an AI model, so they are fast, free and always the same."""
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -170,3 +172,11 @@ def test_a_busy_model_is_replaced_by_the_next(monkeypatch):
     schema = {"required": ["answer"]}
     assert llm.ask_json("", "", schema) == llm.ask_json("", "", schema) == {"answer": "ok"}
     assert asked == ["first", "second", "second"]
+
+
+def test_every_suspect_and_clue_has_a_drawing():
+    art = (Path(__file__).parent.parent / "web" / "art.js").read_text(encoding="utf-8")
+    people, clues = art.split("const CLUES")
+    case = load_case()
+    assert all(f"  {suspect['id']}() {{" in people for suspect in case["suspects"])
+    assert all(f"  {card['id']}: [" in clues for card in case["evidence"])
