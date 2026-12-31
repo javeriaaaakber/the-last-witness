@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from witness import llm
+from witness import config, llm
 from witness.casefile import find, load_case, load_chunks
 from witness.game import Game, GameError, World, similar
 from witness.search import Library, bm25, cosine, fuse
@@ -172,6 +172,12 @@ def test_a_busy_model_is_replaced_by_the_next(monkeypatch):
     schema = {"required": ["answer"]}
     assert llm.ask_json("", "", schema) == llm.ask_json("", "", schema) == {"answer": "ok"}
     assert asked == ["first", "second", "second"]
+
+
+def test_the_guide_gives_the_real_numbers():
+    page = (Path(__file__).parent.parent / "web" / "index.html").read_text(encoding="utf-8")
+    assert f"You have {config.MAX_TURNS} for the whole game" in page
+    assert f"There are {len(load_case()['evidence'])}." in page
 
 
 def test_every_suspect_and_clue_has_a_drawing():

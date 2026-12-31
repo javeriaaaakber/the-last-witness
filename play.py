@@ -3,6 +3,9 @@ from witness.game import Game, GameError, World
 from witness.llm import LLMError
 
 HELP = """
+One of these four people is lying. Find out who, and what they are hiding.
+You have 40 questions and 2 accusations. Ask two people about the same moment and compare.
+
   mara / theo / selene / hana   choose who to talk to
   show <evidence>               put evidence on the table, for example: show roof
   board                         see the evidence you found

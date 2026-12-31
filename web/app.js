@@ -175,9 +175,32 @@ function finish(end) {
 }
 $("again").onclick = () => location.reload();
 
+const STARTERS = [
+  "Where were you when the lights went out?",
+  "What did you hear during the blackout?",
+  "Who had a problem with Idris?",
+];
+
+function drawGuide() {
+  document.querySelectorAll("#steps li").forEach((step) => step.insertAdjacentHTML("afterbegin", clue(step.dataset.art)));
+  $("starters").replaceChildren(...STARTERS.map((text) =>
+    el("button", { type: "button", textContent: text, onclick: () => { $("question").value = text; $("guide").close(); } })));
+  $("guide-open").onclick = () => { $("guide").showModal(); $("guide").scrollTop = 0; };
+  $("guide").addEventListener("close", () => $("question").focus());
+}
+
+/* The guide opens by itself only once. Some browsers block storage, then it opens every time. */
+function firstVisit() {
+  try {
+    if (localStorage.getItem("guide-seen")) return false;
+    localStorage.setItem("guide-seen", "yes");
+  } catch { /* storage is blocked */ }
+  return true;
+}
+
 async function intro() {
   let skipped = false;
-  const open = () => { $("intro").classList.add("gone"); document.body.classList.remove("intro-open"); setTimeout(() => { $("intro").hidden = true; $("question").focus(); }, calm ? 0 : 1400); };
+  const open = () => { $("intro").classList.add("gone"); document.body.classList.remove("intro-open"); setTimeout(() => { $("intro").hidden = true; if (firstVisit()) $("guide").showModal(); else $("question").focus(); }, calm ? 0 : 1400); };
   $("skip").onclick = () => { skipped = true; $("intro").classList.remove("dark"); open(); };
   $("enter").onclick = open;
   for (const [i, line] of state.story.intro.entries()) {
@@ -195,6 +218,7 @@ $("plain").onclick = () => $("plain").setAttribute("aria-pressed", document.body
 (async () => {
   document.body.insertAdjacentHTML("afterbegin", FILTERS);
   drawLeaves();
+  drawGuide();
   try {
     state.story = await api("/case");
     state.game = (await api("/games", {})).id;

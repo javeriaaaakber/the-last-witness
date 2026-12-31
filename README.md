@@ -28,6 +28,20 @@ python -m uvicorn witness.api:app --port 8017
 
 Open http://localhost:8017. To play in the terminal instead, run `python play.py`.
 
+## How to play
+
+The same guide opens in the game, under **How to play**.
+
+1. **Ask.** Choose a suspect and type any question. You have 40 for the whole game.
+2. **Collect.** A good answer leaves a clue. There are 10. If nothing appears, ask about one exact thing: a place, a time, a sound, a key.
+3. **Compare.** Ask two people about the same moment. When their stories do not fit, somebody is lying.
+4. **Show a clue.** Put it on the table, then ask. The liar's story changes when the clue is strong, and four strong clues can break it.
+5. **Accuse.** Choose a person and a secret. Both must be right, and you get two tries.
+
+Good first questions: "Where were you when the lights went out?", "What did you hear during the blackout?", "Who had a problem with Idris?"
+
+Stuck? Honest people only know what they saw or heard, so ask somebody else. Being angry with Idris does not make a person the liar.
+
 ## How it works
 
 ```
@@ -88,7 +102,7 @@ python -m evals.run_leaks
 | `witness` | The engine: search, model client, suspects, game rules, web server |
 | `web` | The interrogation room, plain HTML, CSS and JavaScript |
 | `evals` | Trick questions, prompt injections, search questions, results |
-| `tests` | 19 tests that need no network and no key |
+| `tests` | 20 tests that need no network and no key |
 
 To write your own mystery, change `case/case.json` and the files, then run `python -m witness.index`.
 

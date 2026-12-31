@@ -29,6 +29,7 @@
 <header>
   <p class="title">The Last Witness</p>
   <p id="left"></p>
+  <button id="guide-open" type="button" class="quiet">How to play</button>
   <button id="plain" type="button" class="quiet" aria-pressed="false">Plain letters</button>
   <button id="accuse-open" type="button">Accuse</button>
 </header>
@@ -53,6 +54,29 @@
     </aside>
   </main>
 </div>
+
+<dialog id="guide" aria-labelledby="guide-title">
+  <form method="dialog">
+    <h2 id="guide-title">How to play</h2>
+    <p>Idris, a photographer, died during a seven minute blackout. One of these four people is lying about it. Find out <b>who</b>, and <b>what they are hiding</b>.</p>
+    <ol id="steps">
+      <li data-art="email"><b>Ask</b><span>Tap a photo, then type any question. You have 40 for the whole game.</span></li>
+      <li data-art="town"><b>Collect</b><span>A good answer leaves a clue under "Things I found". There are 10. If nothing appears, ask about one exact thing: a place, a time, a sound, a key.</span></li>
+      <li data-art="insurance"><b>Compare</b><span>Ask two people about the same moment. When their stories do not fit, somebody is lying.</span></li>
+      <li data-art="roof"><b>Show a clue</b><span>Tap a clue to put it on the table, then ask your question. The liar's story changes when the clue is strong. Four strong clues can break it.</span></li>
+      <li data-art="breaker"><b>Accuse</b><span>Choose a person and a secret. Both must be right. You get two tries.</span></li>
+    </ol>
+    <h3>Not sure what to ask? Tap one</h3>
+    <div id="starters"></div>
+    <h3>If you are stuck</h3>
+    <ul>
+      <li>Honest people can only tell you what they saw or heard. If one does not know, ask another.</li>
+      <li>Being angry with Idris, or owed money by him, does not make someone the liar.</li>
+      <li>Open "Where this came from" under an answer to see the note it was based on. The liar's notes can be false.</li>
+    </ul>
+    <div class="row"><button value="ok">Start asking</button></div>
+  </form>
+</dialog>
 
 <dialog id="accuse">
   <form method="dialog">
