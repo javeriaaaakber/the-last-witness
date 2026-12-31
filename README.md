@@ -88,7 +88,7 @@ python -m evals.run_leaks
 | `witness` | The engine: search, model client, suspects, game rules, web server |
 | `web` | The interrogation room, plain HTML, CSS and JavaScript |
 | `evals` | Trick questions, prompt injections, search questions, results |
-| `tests` | 18 tests that need no network and no key |
+| `tests` | 19 tests that need no network and no key |
 
 To write your own mystery, change `case/case.json` and the files, then run `python -m witness.index`.
 
